@@ -1,98 +1,175 @@
-# Experiment ___: Object Detection Using IR Sensor and Raspberry Pi 4 with Edge Computing
-## Name:
-## Reg No:
+# Experiment 05 : Object Detection Using IR Sensor and Raspberry Pi 4 with Edge Computing
+## Name: R SUDHIR KUMAR
+## Reg No: 212223230221
 # Aim
-To interface an Infrared (IR) obstacle detection sensor with Raspberry Pi 4, detect the presence of objects, and perform local data processing using edge computing to identify object presence and generate an appropriate response.
+To interface a DHT temperature and humidity sensor with Raspberry Pi 4, process the sensor data locally, and transmit the processed data to the ThingSpeak cloud platform using HTTP communication for remote monitoring and visualization.
 # Components Required
 1. Raspberry Pi 4 Model B
-2. IR obstacle detection sensor
-3. LED
-4. 220Ω resistor
-5. Breadboard
-6. Connecting wires
-7. Raspberry Pi OS
+2. DHT11 or DHT22 temperature and humidity sensor
+3. 10kΩ pull-up resistor (if required by the sensor module)
+4. Breadboard
+5. Connecting wires
+6. Internet connection through Wi-Fi or Ethernet
+7. ThingSpeak cloud account
 8. Python programming environment
+9. Raspberry Pi OS
 # Theory
-An Infrared (IR) obstacle detection sensor is an electronic device used to detect the presence of objects within a specified range. It works based on the principle of infrared light transmission and reflection.
+The Internet of Things (IoT) enables physical devices to collect, process, and exchange data through the internet. In this experiment, Raspberry Pi 4 acts as an edge computing device that collects temperature and humidity data using a DHT sensor and sends the processed information to the ThingSpeak cloud platform.
 
-The IR sensor consists of two main components:
-- IR Transmitter: An infrared LED that continuously emits infrared radiation.
-- IR Receiver: A photodiode or phototransistor that detects the reflected infrared radiation from nearby objects.
-When an object is placed in front of the sensor, the emitted infrared radiation is reflected from the object's surface and detected by the IR receiver. Based on the reflected infrared radiation, the sensor generates a digital output signal.
+The DHT sensor is a digital sensor used to measure environmental temperature and relative humidity.
+- Temperature: Measures the surrounding air temperature in degree Celsius (°C).
+- Humidity: Measures the amount of water vapour present in the air, expressed as relative humidity (%).
+The Raspberry Pi 4 communicates with the DHT sensor through a digital GPIO interface. Python programming is used to read the sensor values.
 
-In this experiment, Raspberry Pi 4 acts as an edge computing device. It receives the digital output from the IR sensor through its GPIO input pin and processes the information locally using a Python program.
+Before transmitting the data to the cloud, Raspberry Pi performs local data processing. This includes checking sensor readings, validating the data, and filtering duplicate readings to avoid unnecessary cloud updates.
 
-The system identifies whether an object is present or absent based on the sensor output.
-- Object detected: The IR sensor detects reflected infrared radiation and generates a detection signal. Raspberry Pi identifies the presence of an object and switches ON the LED.
-- No object detected: The sensor does not detect sufficient reflected infrared radiation. Raspberry Pi identifies the absence of an object and switches OFF the LED.
-The sensor data is processed directly on Raspberry Pi without transmitting the raw data to a cloud server. This reduces communication requirements and enables immediate local responses.
-<img width="700" height="500" alt="image" src="https://github.com/user-attachments/assets/6e67efe3-245b-464a-b432-9f3a19226585" />
+The processed temperature and humidity values are transmitted to ThingSpeak using HTTP GET or POST requests. ThingSpeak is an IoT cloud platform that collects, stores, analyses, and visualizes sensor data through graphical representations.
 
-This experiment demonstrates IR sensor interfacing, digital input processing, GPIO programming, object detection, and edge computing.
+The overall system demonstrates the integration of edge computing and cloud computing. Raspberry Pi performs local data acquisition and processing, while ThingSpeak provides remote data storage and visualization.
+<img width="1196" height="860" alt="image" src="https://github.com/user-attachments/assets/a0d41809-1063-4cf5-a3e5-dc713e97591c" />
 
-<img width="700" height="300" alt="image" src="https://github.com/user-attachments/assets/662eca29-d6cb-4968-a661-f19d373c8fa8" />
-
-# Working Principle
-The IR obstacle detection sensor works through the following steps:
-1. The IR transmitter emits infrared radiation towards the surrounding area.
-2. When an object comes within the detection range, the infrared radiation strikes the object's surface.
-3. A portion of the infrared radiation is reflected back towards the sensor.
-4. The IR receiver detects the reflected radiation.
-5. The receiver converts the detected infrared radiation into an electrical signal.
-6. The signal conditioning circuit, commonly using an LM393 comparator, compares the receiver signal with a reference threshold.
-7. Based on the comparison, the sensor generates a digital output (HIGH or LOW).
 # Procedure
 Step 1: Configure Raspberry Pi 4
 1. Switch ON Raspberry Pi 4.
-2. Open the Raspberry Pi operating system.
-3. Open the Python programming environment or terminal.
-4. Ensure that the GPIO library is installed.
-5. Prepare the Raspberry Pi for sensor interfacing.
+2. Connect Raspberry Pi to the internet using Wi-Fi or Ethernet.
+3. Open the Raspberry Pi terminal.
+4. Ensure that Python is installed.
+5. Install the required DHT sensor and HTTP communication libraries.
    
-Step 2: Interface the IR sensor
-1. Place the IR obstacle detection sensor in the simulation workspace or on the breadboard.
-2. Connect the VCC pin of the IR sensor to its specified power supply.
-3. Connect the GND pin to Raspberry Pi GND.
-4. Connect the OUT pin of the IR sensor to GPIO 17 (Physical Pin 11).
-5. Ensure that the sensor output voltage does not exceed the Raspberry Pi GPIO limit of 3.3V.
-6. Verify all connections.
+Step 2: Interface the DHT sensor
+1. Connect the VCC pin of the DHT sensor to the 3.3V pin of Raspberry Pi.
+2. Connect the GND pin of the sensor to the GND pin of Raspberry Pi.
+3. Connect the DATA pin of the sensor to GPIO 4 (Physical Pin 7).
+4. Connect a 10kΩ pull-up resistor between DATA and 3.3V if required.
+5. Verify the sensor connections.
    
-Step 3: Interface the LED
-1. Connect the LED anode to GPIO 27 (Physical Pin 13) through a 220Ω resistor.
-2. Connect the LED cathode to GND.
-3. The LED acts as an indicator for object detection.
-   
+Step 3: Configure ThingSpeak Cloud
+1. Open the ThingSpeak website: https://thingspeak.com
+2. Create a ThingSpeak account or log in to an existing account.
+3. Navigate to Channels → My Channels.
+4. Create a new channel named Raspberry Pi DHT Monitoring.
+5. Enable Field 1 and name it Temperature.
+6. Enable Field 2 and name it Humidity.
+7. Save the channel configuration.
+8. Navigate to the API Keys section.
+9. Copy the Write API Key for sending sensor data to the channel.
+    
 Step 4: Develop the Python program
-1. Import the RPi.GPIO and time libraries.
-2. Configure the GPIO numbering mode using BCM.
-3. Configure GPIO 17 as an input pin for the IR sensor.
-4. Configure GPIO 27 as an output pin for the LED.
-5. Read the digital output from the IR sensor continuously.
-6. Use conditional statements to identify the sensor status.
-7. If an object is detected, switch ON the LED.
-8. If no object is detected, switch OFF the LED.
-9. Display the object detection status in the Raspberry Pi terminal.
-10. Repeat the process continuously to monitor the presence of objects.
+1. Import the required Python libraries for GPIO communication, DHT sensor interfacing, HTTP requests, and time management.
+2. Initialize the DHT sensor connected to GPIO 4.
+3. Read temperature and humidity values from the sensor.
+4. Validate the sensor readings to ensure that valid data is obtained.
+5. Perform local data processing on Raspberry Pi.
+6. Compare the current sensor readings with the previous readings to identify duplicate data.
+7. If the readings are unchanged, avoid unnecessary cloud transmission.
+8. If new or changed readings are detected, prepare the data for transmission.
+9. Include the ThingSpeak Write API Key along with temperature and humidity values.
+10. Encode the data and send it to ThingSpeak using an HTTP request.
+11. Check the HTTP response to verify successful data transmission.
+12. Introduce a suitable time delay before the next sensor reading.
     
 Step 5: Execute the program
 1. Run the Python program on Raspberry Pi 4.
-2. Observe the sensor output when no object is placed in front of the IR sensor.
-3. Place an object within the detection range of the sensor.
-4. Observe the change in the digital output.
-5. Verify that the LED switches ON when the object is detected.
-6. Remove the object from the detection area.
-7. Verify that the LED switches OFF when the object is no longer detected.
+2. Observe the temperature and humidity readings displayed in the terminal.
+3. Verify the local data processing and duplicate filtering.
+4. Check the HTTP response after transmitting the data.
+5. Open the ThingSpeak channel.
+6. Observe the temperature and humidity values in the respective fields.
+7. Verify that the cloud graphs are updated with the received sensor readings.
    
-Step 6: Perform edge computing
-1. Acquire digital sensor data through Raspberry Pi GPIO.
-2. Process the sensor input locally.
-3. Identify whether an object is present or absent.
-4. Generate an immediate response by controlling the LED.
-5. Display the processed information locally without requiring cloud communication.
+Step 6: Verify the output
+1. Observe the sensor readings in the Raspberry Pi terminal.
+2. Change the surrounding temperature or humidity conditions.
+3. Verify that the sensor detects the changes.
+4. Check whether duplicate readings are filtered locally.
+5. Confirm that updated readings are transmitted to ThingSpeak.
+6. Observe the corresponding graphical representation in the cloud dashboard.
 
 # Output
-* Python code
-* Circuit Connection
-* Code Execution Output
+## Python code
+```
+import Adafruit_DHT
+import time
+import urllib.request
+import urllib.parse
+
+sensor = Adafruit_DHT.DHT11
+sensor_pin = 18
+
+last_temperature = None
+last_humidity = None
+
+TEMP_THRESHOLD = 0.5
+HUMIDITY_THRESHOLD = 1.0
+
+THINGSPEAK_API_KEY = "5H7SOSASSM7C8QAX"
+THINGSPEAK_URL = "https://api.thingspeak.com/update"
+
+def update_thingspeak(temp,humidity):
+    data={
+        "api_key": THINGSPEAK_API_KEY,
+        "field1":temp,
+        "field2":humidity
+    }
+    
+    encoded_data=urllib.parse.urlencode(data).encode()
+    
+    request=urllib.request.Request(
+        THINGSPEAK_URL,
+        data=encoded_data
+    )
+    try:
+        response=urllib.request.urlopen(request,timeout=10)
+        result=response.read().decode()
+        
+        if result !="0":
+            print("Data uploaded to ThingSpeak")
+            print("Entry ID:", result)
+        else:
+            print("ThingSpeak rejected the update")
+    except Exception as e:
+        print("cloud upload error:",e)
+
+while True:
+    print("DEVA")
+    try:
+        humidity, temperature = Adafruit_DHT.read(sensor,sensor_pin)
+        if humidity is not None and temperature is not None:
+            temperature=round(temperature,1)
+            humidity=round(humidity,1)
+            
+            print("Temperature:", temperature,"C")
+            print("Humidity:",humidity,"%")
+            if last_temperature is None:
+                print("First reading: Sending data")
+                update_thingspeak(temperature,humidity)
+                last_temperature=temperature
+                last_humidity=humidity
+            elif(abs(temperature-last_temperature)>=TEMP_THRESHOLD or abs(humidity - last_humidity)>=HUMIDITY_THRESHOLD):
+                print("Change detected at Edge")
+                print("Sending updated data to Cloud")
+                update_thingspeak(temperature,humidity)
+                
+                last_temperature=temperature
+                last_humidity=humidity
+            else:
+                print("No significant change")
+                print("Data filtered at Edge")
+                print("No Cloud upload")
+                
+            
+        else:
+            print("Sensor reading failed")
+    except Exception as e:
+        print("Error:",e)
+    time.sleep(20)
+```
+## Circuit Connection
+<img width="1248" height="832" alt="image" src="https://github.com/user-attachments/assets/37bf5ced-7b4d-4c25-bba7-0dfd6414650b" />
+
+## Code Execution Output
+  <img width="1426" height="455" alt="image" src="https://github.com/user-attachments/assets/e235d6ec-1a82-4ec5-875f-1efa2f3f12b4" />
+
 # Result
-The object detection system was successfully designed and implemented using an IR obstacle detection sensor and Raspberry Pi 4. The sensor detected the presence of objects based on reflected infrared radiation and generated a digital output signal. Raspberry Pi processed the sensor data locally and controlled the LED according to the object detection status.
+The DHT temperature and humidity sensor was successfully interfaced with Raspberry Pi 4. The sensor data was acquired and processed locally using Python programming. Duplicate data filtering was implemented to reduce unnecessary cloud transmissions. The processed temperature and humidity readings were transmitted to the ThingSpeak cloud platform using HTTP communication and successfully visualized through cloud-based graphs.
+
